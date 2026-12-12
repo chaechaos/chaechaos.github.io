@@ -1,17 +1,30 @@
 ---
 import { Image } from 'astro:assets';
-import twoWomenSittingImage from '/src/assets/images/two-women-sitting.png';
+import chloeCollageImage from '/src/assets/images/chloe-collage.png';
 
-const aboutContent = [
+const aboutContent: {
+  id: number;
+  title: string;
+  text?: string;
+  items?: string[];
+}[] = [
   {
     id: 1,
-    title: 'Our Mission',
-    text: "At One Space Away, we believe that great design isn't just about aesthetics — it's about creating spaces that feel like home. That's why we take the time to understand your vision, lifestyle, and needs, ensuring every detail is tailored to you.",
+    title: 'My Background',
+    text: "Hello my name is Chloe Lee! I am half american and half south korean, I go a international school in Seoul called, YISS. My family are my mom, dad, and my sister.",
   },
   {
     id: 2,
-    title: 'Our Vision',
-    text: 'With this deep understanding, we transform ideas into thoughtfully designed interiors. From carefully selected materials to customized layouts, we focus on every detail to make your home uniquely yours.',
+    title: 'My Favorite Things...',
+    items: [
+      'Baby goats',
+      'Peppa Pig',
+      'Bluey & Bingo',
+      'Family & friends',
+      'Dogs',
+      'Pigs',
+      'Monkeys',
+    ],
   },
 ];
 ---
@@ -19,13 +32,13 @@ const aboutContent = [
 <section id="about" class="about">
   <div class="section-container">
     <span class="section-tag">OUR STORY</span>
-    <h2 class="section-title">Every home has a story.</h2>
+    <h2 class="section-title">All about Chloe</h2>
     <div class="about-container">
       <div class="about-image-wrapper">
         <Image
-          src={twoWomenSittingImage}
-          alt="Two women sitting and talking about interior design."
-          class="media"
+          src={chloeCollageImage}
+          alt="A collage of dogs outdoors and at home, and baby goats in a field."
+          class="about-photo"
         />
       </div>
       <div class="about-content">
@@ -33,7 +46,12 @@ const aboutContent = [
           aboutContent.map(content => (
             <>
               <h3 class="section-subtitle about-subtitle">{content.title}</h3>
-              <p class="about-text">{content.text}</p>
+              {content.text && <p class="about-text">{content.text}</p>}
+              {content.items && (
+                <ul class="about-list">
+                  {content.items.map(item => <li>{item}</li>)}
+                </ul>
+              )}
             </>
           ))
         }
@@ -51,11 +69,18 @@ const aboutContent = [
   }
 
   .about-image-wrapper {
-    width: 100%;
-    height: 100%;
-    min-height: 28.125rem;
+    width: 80%;
+    max-width: 22rem;
+    height: auto;
+    margin-inline: auto;
     overflow: hidden;
-    aspect-ratio: 4/3;
+  }
+
+  .about-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .about-content {
@@ -70,13 +95,23 @@ const aboutContent = [
     margin-bottom: 0;
   }
 
+  .about-list {
+    padding-left: var(--px-24);
+    list-style: disc;
+    line-height: 1.6;
+  }
+
+  .about-list li {
+    padding-left: var(--px-4);
+  }
+
   @media screen and (max-width: 64rem) {
     .about-container {
       gap: var(--px-32);
     }
 
     .about-image-wrapper {
-      min-height: 25rem;
+      height: auto;
     }
 
     .about-content {
@@ -91,7 +126,7 @@ const aboutContent = [
     }
 
     .about-image-wrapper {
-      min-height: 21.875rem;
+      height: auto;
       order: -1;
     }
   }

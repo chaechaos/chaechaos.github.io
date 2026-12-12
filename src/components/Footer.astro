@@ -1,26 +1,28 @@
 ---
-import { SITE, SOCIALS } from "@consts";
-import socialIcons from "@assets/socialIcons";
+import { SITE } from "@consts";
 
 const currentYear = new Date().getFullYear();
+const aboutHref = Astro.url.pathname === "/" ? "#about" : "/#about";
+const projectsHref = Astro.url.pathname === "/" ? "#projects" : "/#projects";
+const contactHref = Astro.url.pathname === "/" ? "#contact" : "/#contact";
 ---
 
 <footer class="main-footer">
     <div class="section-container footer footer-primary">
         <div class="footer-brand">
-            <a href="/" class="headline logo" aria-label="One Space Away home">
-                One Space Away
+            <a
+                href={aboutHref}
+                class="headline logo"
+                aria-label={`${SITE.COMPANY_NAME} About section`}
+            >
+                {SITE.COMPANY_NAME}
             </a>
             <p class="site-description">{SITE.DESCRIPTION}</p>
 
             <address class="footer-nav-list contact-info">
-                <p class="phone">
-                    <span class="label">T.</span>
-                    <a href=`tel:${SITE.TELEPHONE}`>{SITE.TELEPHONE}</a>
-                </p>
                 <p class="email">
                     <span class="label">E.</span>
-                    <a href=`mailto:${SITE.EMAIL}`>{SITE.EMAIL}</a>
+                    <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
                 </p>
             </address>
         </div>
@@ -30,71 +32,17 @@ const currentYear = new Date().getFullYear();
                 <h2 class="headline footer-heading">Company</h2>
                 <ul class="footer-nav-list">
                     <li>
-                        <a href="#hero" class="footer-link">Home</a>
+                        <a href={aboutHref} class="footer-link">About</a>
                     </li>
                     <li>
-                        <a href="#about" class="footer-link">About</a>
+                        <a href={projectsHref} class="footer-link">Projects</a>
                     </li>
                     <li>
-                        <a href="#how-it-works" class="footer-link"
-                            >How it Works</a
-                        >
-                    </li>
-                    <li>
-                        <a href="#portfolio" class="footer-link">Portfolio</a>
-                    </li>
-                    <li>
-                        <a href="#contact" class="footer-link">Contact</a>
+                        <a href={contactHref} class="footer-link">Contact</a>
                     </li>
                 </ul>
             </div>
 
-            <div class="footer-nav-section">
-                <h2 class="headline footer-heading">Social Media</h2>
-                <ul class="footer-nav-list social-links-list">
-                    {
-                        SOCIALS.map((social) => (
-                            <>
-                                <li class="social-item">
-                                    <a
-                                        href={social.HREF}
-                                        aria-label={social.LABEL}
-                                        class="footer-link social-link"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <Fragment
-                                            set:html={socialIcons[social.ICON]}
-                                        />
-                                        {social.NAME}
-                                    </a>
-                                </li>
-                            </>
-                        ))
-                    }
-                </ul>
-            </div>
-
-            <div class="footer-nav-section">
-                <h2 class="headline footer-heading">Legal & Press</h2>
-                <ul class="footer-nav-list">
-                    <li>
-                        <a href="legal/privacy" class="footer-link"
-                            >Privacy Policy</a
-                        >
-                    </li>
-                    <li>
-                        <a href="legal/terms" class="footer-link"
-                            >Terms & Conditions</a
-                        >
-                    </li>
-                    <li>
-                        <a href="/sitemap-index.xml" class="footer-link"
-                            >SiteMap</a
-                        >
-                    </li>
-                </ul>
-            </div>
         </nav>
     </div>
 
@@ -155,7 +103,7 @@ const currentYear = new Date().getFullYear();
 
     .footer-navigation {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
         justify-content: space-between;
         width: 100%;
         margin-left: 16%;
@@ -176,16 +124,6 @@ const currentYear = new Date().getFullYear();
         font-size: var(--text-sm);
         gap: var(--px-8);
         text-wrap: nowrap;
-    }
-
-    .social-link {
-        display: flex;
-        align-items: center;
-        gap: var(--px-6);
-    }
-
-    .social-link :global(svg) {
-        height: var(--px-18);
     }
 
     .contact-info {
